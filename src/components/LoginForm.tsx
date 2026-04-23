@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { useAuthNcd } from '../hooks/use-auth'
 import { STUDENT } from '../student'
 
-export function LoginForm() {
-    const { login, error } = useAuthNcd()
+interface Props {
+    login: (creds: { username: string; password: string }) => void
+    error: string | null
+}
+export function LoginForm({ login, error }: Props) {
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
 
