@@ -11,7 +11,7 @@ export function useRecipes(isAuthenticated: boolean) {
 
         setLoading(true)
 
-        fetch('http://localhost:8081/recetas')
+        fetch('https://microservicio-de-recetas-production.up.railway.app/recetas')
             .then(res => res.json())
             .then(data => setRecetas(data))
             .catch(() => setError('No se pudo conectar al backend'))
